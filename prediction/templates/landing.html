@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diabetes Prediction - Landing</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      color: black;
+      background-image: url('{{ url_for("static", filename="images/bg.jpg") }}');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .navbar { background-color: #ffffff !important; position: fixed; top: 0; width: 100%; z-index: 999; box-shadow: 0 2px 6px rgba(0,0,0,0.1);}
+    .navbar .navbar-brand, .navbar .navbar-text, .navbar a { color: black !important; }
+    .navbar .btn-light { color: black !important; background-color: white !important; }
+    .navbar .btn-outline-light { border-color: black !important; color: black !important; }
+
+    /* Top Banner */
+    .top-banner {
+      background-image: url('{{ url_for("static", filename="images/banner.jpg") }}');
+      background-size: cover;
+      background-position: center;
+      padding: 250px 0;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .top-banner::after { content: ""; position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.4);}
+    .top-banner .content { position: relative; z-index: 2; animation: fadeInDown 1.5s ease-out; }
+    .top-banner h1 { font-size: 3.5rem; font-weight: bold; }
+    .top-banner p { font-size: 1.5rem; margin-bottom: 20px; }
+    .btn-gradient { background: linear-gradient(90deg, #4b8cf5, #6c63ff); color: white; border-radius: 12px; padding: 12px 30px; font-size: 1.1rem; transition: transform 0.3s, box-shadow 0.3s;}
+    .btn-gradient:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 20px rgba(75,140,245,0.6); }
+
+    .info-section { padding: 80px 0; }
+    .info-card { border-radius: 20px; background-color: rgba(255,255,255,0.95); padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); transition: transform 0.3s, box-shadow 0.3s;}
+    .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+    .stats-section { padding: 60px 0; }
+    .counter { font-size: 2.5rem; font-weight: bold; }
+
+    footer { background-color: #ffffff; color: black; text-align: center; padding: 15px 0; box-shadow: 0 -2px 6px rgba(0,0,0,0.1); }
+
+    /* Scroll down arrow */
+    .scroll-down { position: absolute; bottom: 20px; width: 100%; text-align: center; }
+    .scroll-down i { font-size: 2rem; animation: bounce 2s infinite; color: white; }
+
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-50px);} to { opacity: 1; transform: translateY(0);} }
+    @keyframes bounce { 0%,100% {transform: translateY(0);} 50% {transform: translateY(15px);} }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('landing') }}">Diabetes Predictor</a>
+    <div class="d-flex">
+      <a class="btn btn-light me-2" href="{{ url_for('login') }}">Login</a>
+      <a class="btn btn-outline-light" href="{{ url_for('register') }}">Register</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Top Banner -->
+<section class="top-banner">
+  <div class="container content">
+    <h1>Welcome to Diabetes Prediction System</h1>
+    <p>Know your risk and get advice to stay healthy</p>
+    <a href="{{ url_for('register') }}" class="btn btn-gradient btn-lg">Get Started</a>
+    <div class="scroll-down"><i class="bi bi-chevron-double-down"></i></div>
+  </div>
+</section>
+
+<!-- Info Section -->
+<section class="info-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="info-card text-center">
+          <i class="bi bi-heart-pulse-fill" style="font-size: 2rem; color: #4b8cf5;"></i>
+          <h4 class="mt-3">Why Predict Diabetes?</h4>
+          <p>Early detection can help prevent serious complications like heart disease, kidney failure, and vision loss.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="info-card text-center">
+          <i class="bi bi-people-fill" style="font-size: 2rem; color: #6c63ff;"></i>
+          <h4 class="mt-3">For Everyone</h4>
+          <p>Whether you have symptoms or not, knowing your risk helps maintain a healthier lifestyle.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="info-card text-center">
+          <i class="bi bi-check2-circle" style="font-size: 2rem; color: #ff5c5c;"></i>
+          <h4 class="mt-3">Precautions</h4>
+          <p>Regular exercise, healthy diet, and periodic checkups are essential for preventing diabetes or managing it effectively.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-4" data-aos="fade-up">
+        <h2 class="counter" data-target="422000000">0</h2>
+        <p>People affected globally</p>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <h2 class="counter" data-target="11">0</h2>
+        <p>Adults have diabetes (1 in 11)</p>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+        <h2 class="counter" data-target="70">0</h2>
+        <p>Of diabetic deaths occur in low/middle-income countries (%)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="text-center py-5 bg-light" data-aos="fade-up">
+  <h3>Ready to Know Your Risk?</h3>
+  <p>Take a quick test and get personalized advice.</p>
+  <a href="{{ url_for('register') }}" class="btn btn-gradient btn-lg">Get Started Now</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>2025 Diabetes Predictor. All rights reserved</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({ duration: 1200 });
+
+  // Counter Animation
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    const updateCounter = () => {
+      const target = +counter.getAttribute('data-target');
+      const count = +counter.innerText;
+      const increment = target / 200;
+      if(count < target) {
+        counter.innerText = Math.ceil(count + increment);
+        setTimeout(updateCounter, 10);
+      } else {
+        counter.innerText = target;
+      }
+    };
+    updateCounter();
+  });
+</script>
+</body>
+</html>
